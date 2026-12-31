@@ -1,0 +1,2 @@
+{"id": 1, "username": "student1", "type": "Problem with an item", "subject": "Receipt not showing", "message": "i purchased 6 items yesterday but i do not have a receipt.", "date": "2026-12-20 03:35", "status": "Resolved"}
+{"id": 2, "username": "areej", "type": "Suggestion", "subject": "FAST DELIVERY", "message": "I WANT TO SUGGEST TO MAKE THE DELIVERY FAST AND MORE EFFICIENT.THANK YOU!", "date": "2026-12-27 15:20", "status": "Open"}

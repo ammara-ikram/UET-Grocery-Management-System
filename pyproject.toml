@@ -1,0 +1,13 @@
+[project]
+name = "uet_grocery"
+version = "1.0.0"
+description = "Grocery Management System"
+requires-python = ">=3.10"
+dependencies = ["flet==1.2.3"]
+
+[tool.flet]
+org = "pk.edu.uet"
+product = "UET Grocery Store"
+
+[tool.flet.app]
+path = "src"
