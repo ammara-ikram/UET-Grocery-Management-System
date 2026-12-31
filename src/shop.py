@@ -118,12 +118,17 @@ def customer_screen(page, session, tab, on_menu, on_logout, set_status, search="
                                      "Expiry", ""], rows, wide(page))
             page.update()
 
-        content.content = ft.Column([
-            ft.Row([box, cat, sort], wrap=True), results,
-            ft.Row([qty, button("Add to cart", add),
-                    text("Amber = low stock.  Red = expired and cannot be bought.", 12, MUTED,
-                         expand=wide(page), text_align=ft.TextAlign.RIGHT)],
-                   wrap=not wide(page))])
+        note = text("Amber = low stock.  Red = expired and cannot be bought.", 12, MUTED)
+        filters = ft.Row([box, cat, sort], wrap=True)
+        if wide(page):
+            note.expand, note.text_align = True, ft.TextAlign.RIGHT
+            content.content = ft.Column([filters, results,
+                                         ft.Row([qty, button("Add to cart", add), note])])
+        else:
+            results.expand, results.height = None, 420
+            content.content = ft.Column(
+                [filters, results, ft.Row([qty, button("Add to cart", add)], wrap=True), note],
+                scroll=ft.ScrollMode.AUTO)
         refresh()
 
     def open_tab_bar():

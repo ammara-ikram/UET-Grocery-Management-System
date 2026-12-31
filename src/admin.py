@@ -154,6 +154,9 @@ def admin_screen(page, tab, on_menu, on_logout, set_status):
                     button("Restock", restock), button("Delete", delete), search], wrap=True),
             results, text("Double-click a row to edit it.  Amber = low stock, red = expired.",
                           12, MUTED)])
+        if not wide(page):
+            results.expand, results.height = None, 420
+            content.content.scroll = ft.ScrollMode.AUTO
         refresh()
 
     def reports():
